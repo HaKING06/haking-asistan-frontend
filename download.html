@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-version" content="1.19.4">
+  <meta name="description" content="HaKING AI Desktop ile hata günlüklerini ve kaynak kodu yerel olarak incele. Traceback konumlarını bul, CSV analizi yap ve raporları kaydet.">
+  <meta name="theme-color" content="#151024">
+  <meta property="og:title" content="HaKING AI Desktop">
+  <meta property="og:description" content="Yazılım hataları için yerel inceleme alanı.">
+  <meta property="og:image" content="https://ai.haking.tr/assets/img/haking-desktop-020.webp">
+  <link rel="canonical" href="https://ai.haking.tr/download.html">
+  <link rel="icon" href="./assets/img/logo-mark.webp">
+  <link rel="stylesheet" href="./assets/css/download.css?v=1.19.4">
+  <title>HaKING AI Desktop · Yazılım hata analizi</title>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Ana menü">
+      <a class="brand" href="./index.html"><img src="./assets/img/logo-mark.webp" width="32" height="32" alt="">HaKING AI</a>
+      <div><a href="#kurulum">Kurulum</a><a href="./index.html">Web uygulaması ↗</a></div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="product">HaKING AI Desktop <span>v0.2.0</span></p>
+        <h1>Hata günlüğünden<br>ilgili satıra.</h1>
+        <p class="lead">Günlüğü ve kodu yan yana aç, traceback konumuna git ve olası nedeni kontrol adımlarıyla incele.</p>
+        <div class="actions">
+          <a class="button" href="./downloads/haking-ai-desktop-v0.2.0.zip" download>Desktop’ı indir <span aria-hidden="true">↓</span></a>
+          <a class="secondary" href="#kurulum">Kurulum adımları</a>
+        </div>
+        <p class="requirements">ZIP paketi · Python 3.13 ve Tk · Kurulumdan sonra çevrimdışı</p>
+      </div>
+      <figure class="preview">
+        <img src="./assets/img/haking-desktop-020.webp" width="1140" height="725" alt="HaKING AI Desktop, soldaki Python hata günlüğünden sağdaki kod editöründe ilgili satırı vurguluyor.">
+        <figcaption>Python traceback analizi · koyu görünüm</figcaption>
+      </figure>
+    </section>
+    <section class="features" aria-label="Masaüstü özellikleri">
+      <article><h2>Traceback’i takip et</h2><p>Python ve Node.js konumlarını dosya, satır ve sütuna göre incele. Açık kaynak dosyasında ilgili satırı vurgula.</p></article>
+      <article><h2>Raporu yanında götür</h2><p>Tanıyı Markdown veya JSON olarak kaydet. Birden fazla hata için CSV yükle ve toplu sonuçları dışa aktar.</p></article>
+      <article><h2>Paylaşımı kontrol et</h2><p>Günlüğü ve kodu ayrı ayrı önizlemeye ekle. Yaygın gizli değerleri maskeleyen metni düzenleyip HaKING AI’da devam et.</p></article>
+    </section>
+    <section id="kurulum" class="install" aria-labelledby="install-title">
+      <div><h2 id="install-title">Kurulum</h2><p>İlk çalıştırmada Python paketleri indirilir. Daha sonra analiz yerel çalışır.</p></div>
+      <div>
+        <ol>
+          <li>Python 3.13 ve Tk’yi kur.</li>
+          <li>ZIP’i çıkar ve <code>start.bat</code> dosyasına çift tıkla.</li>
+          <li><strong>Örnek yükle</strong> ile ilk incelemeyi aç.</li>
+        </ol>
+        <details><summary>macOS ve Linux</summary><p>Tk kurulu olmalı. Paket klasöründe terminalden çalıştır:</p><code>PYTHON_BIN=python3.13 sh start.sh</code></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a href="./index.html">HaKING AI</a><a href="./privacy.html">Gizlilik</a><span>Desktop v0.2.0</span></footer>
+</body>
+</html>

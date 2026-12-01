@@ -2,7 +2,7 @@
 
 # HaKING AI — Ön yüz
 
-HaKING AI; kod yazma, kodu açıklama ve hata ayıklama için Türkçe sohbet sunan statik bir web uygulamasıdır. Bu depo, Cloudflare Workers üzerinde yayınlanan ön yüzü içerir. Güncel sürüm: **1.19.3**.
+HaKING AI; kod yazma, kodu açıklama ve hata ayıklama için Türkçe sohbet sunan statik bir web uygulamasıdır. Bu depo, Cloudflare Workers üzerinde yayınlanan ön yüzü içerir. Güncel sürüm: **1.19.4**.
 
 ## Teknoloji ve yayınlama
 
@@ -58,7 +58,7 @@ Güncel kimlik; taçlı mor kaplumbağa maskotunu, site simgelerini, sosyal medy
 
 ## Sürümleme
 
-Güncel sürüm `1.19.3`'dır. Önceki sürümler yalnızca [`CHANGELOG.md`](./CHANGELOG.md) içinde yer alır. Sürüm numarasını `package.json`, `package-lock.json`, HTML varlık sürüm etiketleri ve uygulama bilgi ekranıyla eşleştirin.
+Güncel sürüm `1.19.4`'dır. Önceki sürümler yalnızca [`CHANGELOG.md`](./CHANGELOG.md) içinde yer alır. Sürüm numarasını `package.json`, `package-lock.json`, HTML varlık sürüm etiketleri ve uygulama bilgi ekranıyla eşleştirin.
 
 
 ## Sohbetle Prompt Atölyesi (1.6.0)
@@ -82,3 +82,7 @@ Nihai prompt istemini sohbetten yazmak da üretimi başlatabilir; eksik hedef/ag
 
 ### Ortak krediler
 Çılgın Mod isteği 10, Prompt Modu nihai üretimi 5 HaKING kredisi kullanır. İki mod aynı bakiyeden harcar; keşif ve normal sohbet ücretsizdir.
+
+## HaKING AI Desktop
+
+[İndirme sayfası](./download.html) bağımsız masaüstü hata inceleme paketini sunar.

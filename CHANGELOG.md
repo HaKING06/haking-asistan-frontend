@@ -1,3 +1,7 @@
+## 1.19.4 — 2026-12-01
+
+- Bağımsız HaKING AI Desktop 0.2.0 indirme sayfası ve uygulama bağlantıları eklendi.
+
 ## 1.19.3 — 2026-12-01
 
 - Okul projesini içeren eski karma masaüstü paketi ve indirme bağlantıları siteden kaldırıldı.
