@@ -1,3 +1,7 @@
+## 1.19.3 — 2026-12-01
+
+- Okul projesini içeren eski karma masaüstü paketi ve indirme bağlantıları siteden kaldırıldı.
+
 ## 1.19.2 — 2026-11-27
 
 - Hakkında sayfasına Prompt Modunun tek bir sohbet üzerinden değerlendirmesi eklendi.

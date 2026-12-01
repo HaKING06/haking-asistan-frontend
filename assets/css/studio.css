@@ -42,7 +42,6 @@ html[data-session] #send-btn { pointer-events:none; opacity:.4; }
 .showcase-copy > p { max-width:350px; color:#9b9caf; font-size:12px; line-height:1.8; }
 .showcase-bottom { padding-top:15px; border-top:1px solid #ffffff0a; gap:12px; }
 .showcase-bottom p,.showcase-credit { display:none; }
-.desktop-download-link { color:#9c91c4; font-size:10px; }
 .auth-preview { position:relative; overflow:hidden; margin-top:29px; border:1px solid #9582ff26; border-radius:15px; background:#0b0e17; box-shadow:0 15px 40px #0003; transform:translateZ(0); }
 .preview-top { display:flex; align-items:center; gap:12px; padding:13px 15px; border-bottom:1px solid #ffffff09; background:#ffffff02; }
 .preview-top strong { font-size:10px; font-weight:600; color:#bdc0ce; }
