@@ -1,3 +1,7 @@
+## 1.19.6 — 2026-12-01
+
+- HaKING AI Desktop 0.3.0 paketi ve güncel uygulama ekran görüntüsü eklendi.
+
 ## 1.19.5 — 2026-12-01
 
 - Desktop indirme sayfası HaKING AI paleti ve ortak düğme stiliyle yenilendi. Platforma göre kurulum ve sık sorulanlar eklendi.
