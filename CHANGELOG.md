@@ -1,3 +1,7 @@
+## 1.19.7 — 2026-12-01
+
+- Qt tabanlı HaKING AI Desktop 0.4.0, yeni indirme düğmesi ve güncel kurulum adımları.
+
 ## 1.19.6 — 2026-12-01
 
 - HaKING AI Desktop 0.3.0 paketi ve güncel uygulama ekran görüntüsü eklendi.
