@@ -3,58 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="application-version" content="1.19.4">
-  <meta name="description" content="HaKING AI Desktop ile hata günlüklerini ve kaynak kodu yerel olarak incele. Traceback konumlarını bul, CSV analizi yap ve raporları kaydet.">
-  <meta name="theme-color" content="#151024">
+  <meta name="application-version" content="1.19.5">
+  <meta name="description" content="HaKING AI Desktop ile hata günlüklerini ve kaynak kodu yerel olarak incele. Traceback konumlarını bul, CSV analizi yap ve raporlarını kaydet.">
+  <meta name="theme-color" content="#0b0d12">
   <meta property="og:title" content="HaKING AI Desktop">
   <meta property="og:description" content="Yazılım hataları için yerel inceleme alanı.">
   <meta property="og:image" content="https://ai.haking.tr/assets/img/haking-desktop-020.webp">
   <link rel="canonical" href="https://ai.haking.tr/download.html">
   <link rel="icon" href="./assets/img/logo-mark.webp">
-  <link rel="stylesheet" href="./assets/css/download.css?v=1.19.4">
-  <title>HaKING AI Desktop · Yazılım hata analizi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/main.css?v=1.19.5">
+  <link rel="stylesheet" href="./assets/css/auth.css?v=1.19.5">
+  <link rel="stylesheet" href="./assets/css/studio.css?v=1.19.5">
+  <link rel="stylesheet" href="./assets/css/download.css?v=1.19.5">
+  <title>HaKING AI Desktop · İndir ve kur</title>
 </head>
-<body>
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Ana menü">
-      <a class="brand" href="./index.html"><img src="./assets/img/logo-mark.webp" width="32" height="32" alt="">HaKING AI</a>
-      <div><a href="#kurulum">Kurulum</a><a href="./index.html">Web uygulaması ↗</a></div>
+<body class="desktop-page">
+  <a href="#icerik" class="desktop-skip">İçeriğe geç</a>
+  <header class="desktop-header">
+    <nav class="desktop-wrap desktop-nav" aria-label="Ana menü">
+      <a class="brand-lockup" href="./index.html" aria-label="HaKING AI ana sayfa">
+        <img class="brand-mark" src="./assets/img/logo-mark.webp" width="38" height="38" alt="">
+        <span class="brand-name">HaKING <span class="accent-text">AI</span></span>
+      </a>
+      <div class="desktop-nav-links">
+        <a href="#kurulum">Kurulum</a>
+        <a href="./index.html">Web uygulaması <span aria-hidden="true">↗</span></a>
+      </div>
     </nav>
   </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="intro">
-        <p class="product">HaKING AI Desktop <span>v0.2.0</span></p>
-        <h1>Hata günlüğünden<br>ilgili satıra.</h1>
-        <p class="lead">Günlüğü ve kodu yan yana aç, traceback konumuna git ve olası nedeni kontrol adımlarıyla incele.</p>
-        <div class="actions">
-          <a class="button" href="./downloads/haking-ai-desktop-v0.2.0.zip" download>Desktop’ı indir <span aria-hidden="true">↓</span></a>
-          <a class="secondary" href="#kurulum">Kurulum adımları</a>
+  <main class="desktop-wrap" id="icerik">
+    <section class="desktop-hero" aria-labelledby="desktop-title">
+      <div class="desktop-intro">
+        <p class="desktop-kicker"><span aria-hidden="true"></span> Çevrimdışı hata analizi</p>
+        <h1 id="desktop-title">HaKING AI <span>Desktop</span></h1>
+        <p class="desktop-lead">Hata günlüğünü ve kaynak kodu yan yana incele. Traceback’ten ilgili satıra git, olası nedeni ve kontrol adımlarını gör.</p>
+        <div class="desktop-actions">
+          <a class="btn primary desktop-download-btn" href="./downloads/haking-ai-desktop-v0.2.0.zip" download>Desktop’ı indir <span aria-hidden="true">↓</span></a>
+          <a class="desktop-secondary" href="#kurulum">Kurulum adımları</a>
         </div>
-        <p class="requirements">ZIP paketi · Python 3.13 ve Tk · Kurulumdan sonra çevrimdışı</p>
+        <p class="desktop-meta">v0.2.0 · ZIP, 604 KB · Python 3.13 ve Tk</p>
       </div>
-      <figure class="preview">
-        <img src="./assets/img/haking-desktop-020.webp" width="1140" height="725" alt="HaKING AI Desktop, soldaki Python hata günlüğünden sağdaki kod editöründe ilgili satırı vurguluyor.">
-        <figcaption>Python traceback analizi · koyu görünüm</figcaption>
+
+      <figure class="desktop-preview">
+        <div class="desktop-preview-bar"><span>İnceleme</span><span>Python traceback</span></div>
+        <a href="./assets/img/haking-desktop-020.webp" aria-label="Uygulama ekran görüntüsünü tam boy aç">
+          <img src="./assets/img/haking-desktop-020.webp" width="1140" height="725" alt="Python hata günlüğü, kaynak kod ve vurgulanan hata satırı.">
+        </a>
       </figure>
     </section>
-    <section class="features" aria-label="Masaüstü özellikleri">
-      <article><h2>Traceback’i takip et</h2><p>Python ve Node.js konumlarını dosya, satır ve sütuna göre incele. Açık kaynak dosyasında ilgili satırı vurgula.</p></article>
-      <article><h2>Raporu yanında götür</h2><p>Tanıyı Markdown veya JSON olarak kaydet. Birden fazla hata için CSV yükle ve toplu sonuçları dışa aktar.</p></article>
-      <article><h2>Paylaşımı kontrol et</h2><p>Günlüğü ve kodu ayrı ayrı önizlemeye ekle. Yaygın gizli değerleri maskeleyen metni düzenleyip HaKING AI’da devam et.</p></article>
+
+    <section class="desktop-features" aria-label="Masaüstü özellikleri">
+      <article><h2>İlgili satıra git</h2><p>Python ve Node.js traceback konumlarını dosya, satır ve sütun bilgisiyle incele.</p></article>
+      <article><h2>Sonuçları dışa aktar</h2><p>Tekli tanıları Markdown veya JSON olarak sakla. Birden fazla hatayı CSV ile toplu incele.</p></article>
+      <article><h2>Paylaşımı gözden geçir</h2><p>Günlüğü ve kodu ayrı ayrı önizlemeye ekle. Paylaşacağın metni düzenleyerek HaKING AI’da devam et.</p></article>
     </section>
-    <section id="kurulum" class="install" aria-labelledby="install-title">
-      <div><h2 id="install-title">Kurulum</h2><p>İlk çalıştırmada Python paketleri indirilir. Daha sonra analiz yerel çalışır.</p></div>
-      <div>
-        <ol>
-          <li>Python 3.13 ve Tk’yi kur.</li>
-          <li>ZIP’i çıkar ve <code>start.bat</code> dosyasına çift tıkla.</li>
-          <li><strong>Örnek yükle</strong> ile ilk incelemeyi aç.</li>
-        </ol>
-        <details><summary>macOS ve Linux</summary><p>Tk kurulu olmalı. Paket klasöründe terminalden çalıştır:</p><code>PYTHON_BIN=python3.13 sh start.sh</code></details>
+
+    <section id="kurulum" class="desktop-section" aria-labelledby="install-title">
+      <div class="desktop-section-intro">
+        <h2 id="install-title">Kurulum</h2>
+        <p>Bu paket masaüstü bilgisayarlar içindir. İlk kurulum Python paketlerini indirir. Sonraki analizler yerel çalışır.</p>
+        <a href="https://www.python.org/downloads/" rel="external">Python indirme sayfası <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="desktop-accordions">
+        <details name="desktop-os" open>
+          <summary>Windows</summary>
+          <ol>
+            <li>Python 3.13’ü Python Launcher ve Tcl/Tk bileşenleriyle kur.</li>
+            <li>ZIP’e sağ tıkla, <strong>Tümünü ayıkla</strong> seçeneğini kullan ve çıkarılan klasörde <code>start.bat</code> dosyasına çift tıkla.</li>
+            <li><strong>Örnek yükle</strong> ile ilk analizi çalıştır.</li>
+          </ol>
+        </details>
+        <details name="desktop-os">
+          <summary>macOS</summary>
+          <p>Python 3.13 ve Tk kurulu olmalı. ZIP’i aç, Terminal’de çıkarılan klasöre geç ve çalıştır:</p>
+          <p><code>PYTHON_BIN=python3.13 sh start.sh</code></p>
+        </details>
+        <details name="desktop-os">
+          <summary>Linux</summary>
+          <p>Python 3.13 ve dağıtımın bu sürümle uyumlu Tk paketini kur. ZIP’ten çıkan klasörde çalıştır:</p>
+          <p><code>PYTHON_BIN=python3.13 sh start.sh</code></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="desktop-section desktop-faq" aria-labelledby="faq-title">
+      <div class="desktop-section-intro">
+        <h2 id="faq-title">Sık sorulanlar</h2>
+        <p>Başlatma, çevrimdışı kullanım ve paylaşım.</p>
+      </div>
+      <div class="desktop-accordions">
+        <details><summary>Uygulama açılmazsa neyi kontrol etmeliyim?</summary><p>Önce ZIP’in tamamını ayıkla. Windows’ta <code>py -3.13 --version</code> ile Python’u, <code>py -3.13 -m tkinter</code> ile Tk’yi kontrol et. İlk kurulum sırasında internet bağlantısı gerekir. Kurulum adımları paketteki <code>README.md</code> dosyasında da bulunur.</p></details>
+        <details><summary>Günlükler ve kod nerede işleniyor?</summary><p>Analiz bilgisayarında yapılır. Web uygulamasına geçmeyi seçersen düzenlediğin önizleme panoya kopyalanır. Gönderim tarayıcıda senin kontrolündedir.</p></details>
+        <details><summary>Telefon veya tablet kullanıyorsam?</summary><p>Masaüstü ZIP’ini bilgisayarında açabilirsin. Bu cihazda devam etmek için <a href="./index.html">HaKING AI web uygulamasını aç</a>.</p></details>
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><a href="./index.html">HaKING AI</a><a href="./privacy.html">Gizlilik</a><span>Desktop v0.2.0</span></footer>
+  <footer class="desktop-wrap desktop-footer">
+    <a href="./index.html">HaKING AI</a>
+    <a href="./privacy.html">Gizlilik</a>
+    <span>Desktop v0.2.0</span>
+  </footer>
 </body>
 </html>
