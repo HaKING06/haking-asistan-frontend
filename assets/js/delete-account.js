@@ -49,6 +49,7 @@
       if (!result.ok || !result.success) throw new Error(result.message || "Hesap silinemedi.");
       token = "";
       clearChatHistory(deletingEmail);
+      handleProjectCard(deletingEmail, "/proje sil");
       clearSession();
       form.classList.add("hidden");
       accountLabel.textContent = "Hesabın ve tüm aktif oturumların silindi.";

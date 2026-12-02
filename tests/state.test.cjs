@@ -14,6 +14,18 @@ function run(code) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/js/state.js'), 'utf8') + '\n' + code, context);
 }
 
+test('project card survives a new chat, is scoped to an account, and can be deleted', () => {
+  run(`
+    const email = 'one@example.com';
+    handleProjectCard(email, '/proje kaydet Tek HTML dosyası kullan.');
+    clearChatHistory(email);
+    if (!handleProjectCard(email, '/proje çağır').draft.includes('Tek HTML')) throw Error('Card lost');
+    if (handleProjectCard('two@example.com', '/proje çağır').draft) throw Error('Card leaked');
+    handleProjectCard(email, '/proje sil');
+    if (handleProjectCard(email, '/proje çağır').draft) throw Error('Card retained');
+  `);
+});
+
 test('repeated draft saves preserve chronological conversation order', () => {
   run(`
     AppState.email = 'test@example.com';

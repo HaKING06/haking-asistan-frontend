@@ -1,3 +1,11 @@
+## 1.22.0 — 2026-12-02
+
+- Teslim Laboratuvarı kod teslimlerindeki dosyaları tarayıcıda kontrol eder, revizyonları karşılaştırır ve JSON raporu verir.
+
+## 1.21.0 — 2026-12-02
+
+- Onaylanan proje kararları tarayıcıda kaydedilebilir ve sonraki oturumda mesaj taslağına çağrılabilir.
+
 ## 1.19.7 — 2026-12-01
 
 - Qt tabanlı HaKING AI Desktop 0.4.0, yeni indirme düğmesi ve güncel kurulum adımları.

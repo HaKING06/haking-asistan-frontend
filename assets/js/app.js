@@ -456,15 +456,24 @@ async function sendMessageFromUI(promptAction = "clarify") {
   const message = chatInputEl.value.trim() || (promptAction === "generate" ? "Konuşmada netleştirdiğimiz amaç, kararlar ve özel talimatlarla nihai agent promptunu üret." : "") || (attachment ? "Yüklediğim dosyayı incele ve varsa hataları açıkla; gerekirse düzeltilmiş kodu öner." : "");
   if ((!message && !attachment) || sendBtnEl.disabled || isReadingSourceFile) return;
 
-  const mode = ["crazy", "prompt"].includes(aiModeSelectEl?.value) ? aiModeSelectEl.value : "normal";
-  if (mode === "prompt" && promptAction === "clarify" && /prompt(?:u|unu)?[\s\S]{0,40}(?:hazırla|üret|oluştur)/i.test(message)) promptAction = "generate";
-  if (mode === "prompt" && !AppState.promptSessionId) AppState.promptSessionId = crypto.randomUUID();
-
   if (!AppState.email || !AppState.token) {
     uiShowLogin();
     loginErrorEl.textContent = "Sohbeti kullanmak için hesabına giriş yapmalısın.";
     return;
   }
+
+  const projectCard = promptAction === "clarify" && !attachment && handleProjectCard(AppState.email, message);
+  if (projectCard) {
+    if (!projectCard.keepInput) chatInputEl.value = projectCard.draft ?? "";
+    chatInputEl.dispatchEvent(new Event("input"));
+    uiAddAssistantMessage(projectCard.notice);
+    chatInputEl.focus();
+    return;
+  }
+
+  const mode = ["crazy", "prompt"].includes(aiModeSelectEl?.value) ? aiModeSelectEl.value : "normal";
+  if (mode === "prompt" && promptAction === "clarify" && /prompt(?:u|unu)?[\s\S]{0,40}(?:hazırla|üret|oluştur)/i.test(message)) promptAction = "generate";
+  if (mode === "prompt" && !AppState.promptSessionId) AppState.promptSessionId = crypto.randomUUID();
 
   const generateButton = document.getElementById("prompt-generate-btn");
   if (generateButton) generateButton.disabled = true;

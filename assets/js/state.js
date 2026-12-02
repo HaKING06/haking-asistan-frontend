@@ -147,6 +147,35 @@ function clearChatHistory(email) {
   }
 }
 
+function handleProjectCard(email, message) {
+  const match = /^\/proje (kaydet|çağır|sil)(?:\s+([\s\S]+))?$/i.exec(message);
+  if (!email || !match) return null;
+  const [, rawAction, rawValue = ""] = match;
+  const action = rawAction.toLocaleLowerCase("tr");
+  const value = rawValue.trim();
+  const key = `haking_project_card_v1_${email.trim().toLowerCase()}`;
+  try {
+    if (action === "kaydet") {
+      if (!value || value.length > 2000) {
+        return { notice: "Proje kararlarını /proje kaydet komutundan sonra en fazla 2000 karakterle yaz." };
+      }
+      localStorage.setItem(key, value);
+      return { notice: "Proje kartı bu tarayıcıya kaydedildi. /proje çağır ile mesaj alanına getirebilirsin." };
+    }
+    if (value) return { notice: "Komutu ek metin olmadan kullan." };
+    if (action === "sil") {
+      localStorage.removeItem(key);
+      return { notice: "Proje kartı bu tarayıcıdan silindi." };
+    }
+    const card = localStorage.getItem(key);
+    return card
+      ? { draft: `Onayladığım proje kararları:\n${card}\n\nYeni isteğim: `, notice: "Proje kartı taslağa eklendi. Yeni isteğini ekleyip gönderebilirsin." }
+      : { notice: "Bu tarayıcıda kayıtlı proje kartı yok." };
+  } catch {
+    return { notice: "Tarayıcı depolamasına erişilemedi.", keepInput: true };
+  }
+}
+
 function loadSession() {
   try {
     AppState.token = localStorage.getItem("haking_token");

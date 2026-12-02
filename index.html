@@ -2,14 +2,14 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <script src="./assets/js/normalize-app-fragment.js?v=1.19.7"></script>
+  <script src="./assets/js/normalize-app-fragment.js?v=1.22.0"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>try { if (localStorage.getItem("haking_token")) document.documentElement.dataset.session = "pending"; } catch {}</script>
   <meta name="description" content="HaKING AI; Python, JavaScript, C#, HTML ve web geliştirme için Türkçe yapay zekâ chatbotu ve kodlama asistanıdır. Kod öğren, hataları bul, yazılım sorularına yanıt al." />
   <meta name="author" content="Halit Güneş (HaKING)" />
   <meta name="application-name" content="HaKING AI" />
-  <meta name="application-version" content="1.19.7" />
+  <meta name="application-version" content="1.22.0" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#0b0d12" />
   <meta property="og:type" content="website" />
@@ -58,13 +58,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/main.css?v=1.19.7" />
-  <link rel="stylesheet" href="./assets/css/auth.css?v=1.19.7" />
-  <link rel="stylesheet" href="./assets/css/chat.css?v=1.19.7" />
-  <link rel="stylesheet" href="./assets/css/privacy.css?v=1.19.7" />
+  <link rel="stylesheet" href="./assets/css/main.css?v=1.22.0" />
+  <link rel="stylesheet" href="./assets/css/auth.css?v=1.22.0" />
+  <link rel="stylesheet" href="./assets/css/chat.css?v=1.22.0" />
+  <link rel="stylesheet" href="./assets/css/privacy.css?v=1.22.0" />
 <link rel="preconnect" href="https://haking-asistan-backend.vercel.app" crossorigin>
-<script defer src="./assets/js/warmup.js?v=1.19.7"></script>
-  <link rel="stylesheet" href="./assets/css/studio.css?v=1.19.7" />
+<script defer src="./assets/js/warmup.js?v=1.22.0"></script>
+  <link rel="stylesheet" href="./assets/css/studio.css?v=1.22.0" />
+  <link rel="stylesheet" href="./assets/css/delivery.css?v=1.22.0" />
 </head>
 <body>
   <main class="app-shell">
@@ -116,6 +117,7 @@ plan.forEach(step => build(step));</pre></div>
             <p class="auth-seo-intro">Kod yaz, öğren, geliştir. Mevcut hesabın ve sohbetlerin aynı yerde.</p>
           </header>
 
+          <a class="delivery-auth-link" href="./teslim.html">Teslim Laboratuvarı'nı ücretsiz dene <span aria-hidden="true">↗</span></a>
           <div class="auth-methods" role="group" aria-label="Giriş yöntemi" id="auth-methods">
             <button type="button" class="auth-method active" id="method-google" aria-pressed="true">Google</button>
             <button type="button" class="auth-method" id="method-email" aria-pressed="false">E-posta</button>
@@ -261,6 +263,7 @@ plan.forEach(step => build(step));</pre></div>
           <span class="tip-caption">Kodunu paylaş, birlikte çözelim.</span>
         </div>
 
+        <a class="delivery-topbar-link delivery-mobile-link" href="./teslim.html" aria-label="Teslim Laboratuvarı">Teslim Lab <span aria-hidden="true">↗</span></a>
         <button type="button" id="mobile-new-chat-btn" class="mobile-new-chat" aria-label="Yeni sohbet başlat" title="Yeni sohbet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Yeni</span></button>
         <div class="sidebar-profile">
           <div id="user-avatar" class="user-avatar">H</div>
@@ -287,6 +290,7 @@ plan.forEach(step => build(step));</pre></div>
             <img src="./assets/img/logo-mark.webp?v=4" alt="" class="topbar-brand-mark" />
             <span class="topbar-brand-copy"><strong>HaKING AI</strong></span>
           </a>
+          <a class="delivery-topbar-link" href="./teslim.html" aria-label="Teslim Laboratuvarı">Teslim Lab <span aria-hidden="true">↗</span></a>
           <div class="backend-status-pill" role="status" aria-live="polite" aria-atomic="true">
             <span id="backend-status" class="model-status" data-state="offline" title="Asistan sunucusu henüz kontrol edilmedi."></span>
             <span id="backend-status-label">Bağlanıyor</span>
@@ -462,15 +466,15 @@ plan.forEach(step => build(step));</pre></div>
     </section>
   </main>
 
-  <script src="./assets/js/state.js?v=1.19.7&rev=chronology"></script>
-  <script src="./assets/js/api.js?v=1.19.7"></script>
-  <script src="./assets/js/ui.js?v=1.19.7"></script>
-  <script src="./assets/js/turnstile.js?v=1.19.7"></script>
-  <script src="./assets/js/google-auth.js?v=1.19.7"></script>
-  <script src="./assets/js/auth.js?v=1.19.7"></script>
-  <script src="./assets/js/app.js?v=1.19.7"></script>
-  <script src="./assets/js/settings.js?v=1.19.7"></script>
-  <script src="./assets/js/privacy.js?v=1.19.7"></script>
-  <script src="./assets/js/studio.js?v=1.19.7"></script>
+  <script src="./assets/js/state.js?v=1.22.0&rev=chronology"></script>
+  <script src="./assets/js/api.js?v=1.22.0"></script>
+  <script src="./assets/js/ui.js?v=1.22.0"></script>
+  <script src="./assets/js/turnstile.js?v=1.22.0"></script>
+  <script src="./assets/js/google-auth.js?v=1.22.0"></script>
+  <script src="./assets/js/auth.js?v=1.22.0"></script>
+  <script src="./assets/js/app.js?v=1.22.0"></script>
+  <script src="./assets/js/settings.js?v=1.22.0"></script>
+  <script src="./assets/js/privacy.js?v=1.22.0"></script>
+  <script src="./assets/js/studio.js?v=1.22.0"></script>
 </body>
 </html>
