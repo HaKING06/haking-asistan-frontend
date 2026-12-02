@@ -142,7 +142,7 @@ function uiAddAssistantMessage(text, usage = null) {
   const bubble = document.createElement("div");
   bubble.className = "message-bubble";
   bubble.innerHTML = uiRenderMarkdown(text);
-  uiEnhanceAssistantMessage(bubble, usage, text);
+  uiEnhanceAssistantMessage(bubble, usage);
 
   row.appendChild(bubble);
   chatWindowEl.appendChild(meta);
@@ -223,7 +223,7 @@ function uiFinishAssistantStream(bubble, usage = null) {
     stream.frameId = null;
   }
   bubble.innerHTML = uiRenderMarkdown(stream.content);
-  uiEnhanceAssistantMessage(bubble, usage, stream.content);
+  uiEnhanceAssistantMessage(bubble, usage);
   uiScrollChat();
 }
 
@@ -364,25 +364,10 @@ function uiFormatProviderUsage(usage) {
   return `Araştırma: kullanılmadı · Brief: kullanılmadı · Üretim: ${generator}`;
 }
 
-function uiEnhanceAssistantMessage(bubble, usage, markdown) {
+function uiEnhanceAssistantMessage(bubble, usage = null) {
   const namedBlocks = [...bubble.querySelectorAll(".code-block[data-file-name]")];
   for (const block of bubble.querySelectorAll(".code-block")) uiPrepareCodePreview(block);
   if (namedBlocks.length > 1) uiBuildProjectWorkspace(namedBlocks);
-  if (namedBlocks.length && markdown.length <= 250000) {
-    const action = document.createElement("button");
-    action.type = "button";
-    action.className = "code-action-btn";
-    action.textContent = "Teslimi denetle";
-    action.addEventListener("click", () => {
-      try {
-        sessionStorage.setItem("haking_delivery_import_v1", markdown);
-        window.location.assign("./teslim.html");
-      } catch {
-        action.textContent = "Aktarılamadı. Yanıtı laboratuvara yapıştır.";
-      }
-    });
-    bubble.appendChild(action);
-  }
   const detail = uiFormatProviderUsage(usage);
   if (detail) {
     const footer = document.createElement("div");

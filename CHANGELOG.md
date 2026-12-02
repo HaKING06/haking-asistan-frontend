@@ -1,3 +1,7 @@
+## 1.22.1 — 2026-12-02
+
+- Teslim Laboratuvarı, arayüz bağlantıları ve sohbetten aktarım düğmesi kaldırıldı.
+
 ## 1.22.0 — 2026-12-02
 
 - Teslim Laboratuvarı kod teslimlerindeki dosyaları tarayıcıda kontrol eder, revizyonları karşılaştırır ve JSON raporu verir.
