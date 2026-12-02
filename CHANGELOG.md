@@ -1,3 +1,7 @@
+## 1.23.2 — 2026-12-02
+
+- Giriş ekranında mod tanıtımı, giriş işlemlerinden ayrılan kompakt bir açılır bölüme taşındı.
+
 ## 1.23.1 — 2026-12-02
 
 - Tanıtım ve bilgi sayfalarında gezinme tek çubukta toplandı. Modlar ve sayfalar ayrı menülere taşındı, sohbet bağlantısı belirginleştirildi.

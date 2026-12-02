@@ -327,6 +327,8 @@
 .google-signin-button { width: 100%; min-height: 44px; }
 .google-signin-button[aria-disabled="true"] { opacity: .55; }
 .google-signin-section .verification-help { margin-block: 12px 0; }
+.google-signin-button:empty { min-height: 0; }
+.google-signin-button:empty + .verification-help { margin-top: 0; }
 
 
 
