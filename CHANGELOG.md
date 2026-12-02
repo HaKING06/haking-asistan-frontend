@@ -1,3 +1,7 @@
+## 1.23.0 — 2026-12-02
+
+- Çılgın Mod ve Prompt Modu için ayrı tanıtım sayfaları, örnekler ve doğrudan mod bağlantıları güncellendi.
+
 ## 1.22.1 — 2026-12-02
 
 - Teslim Laboratuvarı, arayüz bağlantıları ve sohbetten aktarım düğmesi kaldırıldı.

@@ -9,7 +9,8 @@ const removeFileBtnEl = document.getElementById("remove-file-btn");
 const fileSelectionEl = document.getElementById("file-selection");
 const fileSelectionNameEl = document.getElementById("file-selection-name");
 const aiModeSelectEl = document.getElementById("ai-mode");
-if (new URLSearchParams(location.search).get("mode") === "prompt") aiModeSelectEl.value = "prompt";
+const requestedMode = new URLSearchParams(location.search).get("mode");
+if (["prompt", "crazy"].includes(requestedMode)) aiModeSelectEl.value = requestedMode;
 const modePickerTriggerEl = document.getElementById("mode-picker-trigger");
 const modePickerMenuEl = document.getElementById("mode-picker-menu");
 const modePickerLabelEl = document.getElementById("mode-picker-label");
@@ -50,8 +51,13 @@ function syncModePickerSelection() {
   modePickerLabelEl.textContent = selectedMode === "crazy"
     ? (crazyModePickerTitleEl?.textContent || selectedNativeOption?.textContent || "Çılgın Mod")
     : selectedMode === "prompt" ? "Prompt Modu · 5 kredi" : "Normal · kredi harcamaz";
+  const modeInfo = document.getElementById("composer-mode-info");
+  if (modeInfo) {
+    modeInfo.href = selectedMode === "crazy" ? "./crazy.html" : "./prompt-yaz.html";
+    modeInfo.setAttribute("aria-label", selectedMode === "crazy" ? "Çılgın Mod hakkında" : "Prompt Modu hakkında");
+  }
   document.getElementById("prompt-workshop-bar").hidden = selectedMode !== "prompt";
-  chatInputEl.placeholder = selectedMode === "prompt" ? "Görevini anlat veya “Şu metni promptlaştır:” yazıp metni yapıştır…" : "Bir fikir veya kod paylaş…";
+  chatInputEl.placeholder = selectedMode === "prompt" ? "Ne üretmek istediğini ve kullanacağın AI aracını yaz…" : "Bir fikir veya kod paylaş…";
   if (selectedMode === "prompt" && AppState.promptContextStart == null) {
     const previous = [...AppState.history].reverse().find(item => item.role === "user" && item.mode === "prompt" && item.promptSession);
     AppState.promptSessionId = previous?.promptSession || crypto.randomUUID();

@@ -243,3 +243,5 @@ body.chat-view .chat-app { height:100%; min-height:0; }
   font-size: 12px;
 }
 .backend-status-pill .model-status[data-state="busy"] { background: #d9a353; }
+.auth-mode-links { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-block: 12px; }
+.auth-mode-links a { color: var(--accent); font-size: 13px; font-weight: 700; }
