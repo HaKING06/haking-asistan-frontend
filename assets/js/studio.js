@@ -1,19 +1,55 @@
 (() => {
-  const links = [["about.html", "Hakkında"], ["crazy.html", "Çılgın Mod"], ["download.html", "Masaüstü"], ["privacy.html", "Gizlilik"]];
-  const current = location.pathname.split("/").pop();
-  const anchor = document.querySelector(".privacy-nav, .site-header");
-  if (anchor) {
-    const navigation = document.createElement("nav");
-    navigation.className = "page-subnav";
-    navigation.setAttribute("aria-label", "HaKING sayfaları");
-    for (const [path, label] of links) {
-      const link = document.createElement("a");
-      link.href = `./${path}`;
-      link.textContent = label;
-      if (current === path) link.setAttribute("aria-current", "page");
-      navigation.append(link);
+  const anchor = document.querySelector(".site-navigation");
+  const actions = anchor?.querySelector(".site-nav-actions");
+  if (actions) {
+    const current = location.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "");
+    const groups = [
+      ["Modlar", [["crazy", "Çılgın Mod"], ["prompt-yaz", "Prompt Modu"]]],
+      ["Sayfalar", [["about", "Hakkında"], ["download", "Masaüstü"], ["privacy", "Gizlilik"]]],
+    ];
+    const menus = document.createElement("div");
+    menus.className = "site-nav-menus";
+    for (const [label, links] of groups) {
+      const menu = document.createElement("details");
+      menu.className = "site-nav-menu";
+      const trigger = document.createElement("summary");
+      trigger.textContent = label;
+      const panel = document.createElement("ul");
+      for (const [route, title] of links) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `./${route}.html`;
+        link.textContent = title;
+        if (current === route) {
+          link.setAttribute("aria-current", "page");
+          menu.classList.add("contains-current");
+        }
+        item.append(link);
+        panel.append(item);
+      }
+      menu.append(trigger, panel);
+      menu.addEventListener("toggle", () => {
+        if (!menu.open) return;
+        menus.querySelectorAll("details[open]").forEach(other => {
+          if (other !== menu) other.open = false;
+        });
+      });
+      menus.append(menu);
     }
-    anchor.after(navigation);
+    actions.prepend(menus);
+    document.addEventListener("click", event => {
+      menus.querySelectorAll("details[open]").forEach(menu => {
+        if (!menu.contains(event.target)) menu.open = false;
+      });
+    });
+    menus.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      const menu = event.target.closest("details[open]");
+      if (!menu) return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
   }
   const sections = [...document.querySelectorAll(".privacy-wrap > .privacy-section")];
   const index = document.createElement("nav");
@@ -115,7 +151,7 @@
     }, 7000);
   }
 
-  if (anchor) {
+  if (document.querySelector(".privacy-nav, .site-header")) {
     const progress = document.createElement("div");
     progress.className = "reading-progress";
     progress.setAttribute("aria-hidden", "true");
